@@ -1,0 +1,179 @@
+<!-- src/app/features/booking/payment/payment.component.html -->
+<div class="payment-page">
+  <div class="page-container">
+
+    <!-- Back -->
+    <button class="btn-ghost back-btn" (click)="goBack()">← Change Seats</button>
+
+    <div class="payment-layout">
+
+      <!-- ─── Left: Order Summary ──────────────────────────── -->
+      <div class="order-summary">
+        <span class="gold-rule"></span>
+        <h2 class="section-title">Order Summary</h2>
+
+        <!-- Movie info -->
+        <div class="summary-movie-card" *ngIf="state">
+          <img
+            [src]="state.show?.moviePosterUrl || '/assets/poster-placeholder.svg'"
+            [alt]="state.show?.movieTitle"
+            class="summary-poster"
+          />
+          <div class="summary-movie-info">
+            <h3 class="summary-movie-title">{{ state.show?.movieTitle }}</h3>
+            <p class="summary-detail">
+              {{ state.show?.theaterName }}, {{ state.show?.city }}
+            </p>
+            <p class="summary-detail">
+              {{ state.show?.screenName }} · {{ state.show?.screenType }}
+            </p>
+            <p class="summary-detail">
+              {{ state.show?.startTime | date:'EEE dd MMM · hh:mm a' }}
+            </p>
+            <p class="summary-detail">{{ state.show?.language }}</p>
+          </div>
+        </div>
+
+        <div class="divider" style="margin: 20px 0"></div>
+
+        <!-- Seats breakdown -->
+        <div class="seat-breakdown">
+          <div class="breakdown-row" *ngFor="let seat of state?.selectedSeats">
+            <div class="seat-id-cell">
+              <span class="seat-label">{{ seat.seatId }}</span>
+              <span class="badge badge-gold" style="font-size:10px">{{ seat.seatType }}</span>
+            </div>
+            <span class="breakdown-price">₹{{ seat.price | number:'1.0-0' }}</span>
+          </div>
+        </div>
+
+        <div class="divider-gold" style="margin: 20px 0"></div>
+
+        <!-- Price totals -->
+        <div class="price-row">
+          <span>Subtotal ({{ state?.selectedSeats?.length }} seats)</span>
+          <span>₹{{ state?.subtotal | number:'1.0-0' }}</span>
+        </div>
+        <div class="price-row">
+          <span>Convenience fee</span>
+          <span>₹{{ state?.convenienceFee | number:'1.2-2' }}</span>
+        </div>
+
+        <div class="total-block">
+          <span class="total-label">Total Payable</span>
+          <span class="total-value">₹{{ state?.grandTotal | number:'1.0-0' }}</span>
+        </div>
+
+        <!-- Lock timer -->
+        <div class="lock-notice" [class.urgent]="timerSeconds < 60">
+          <span class="lock-icon">🔒</span>
+          <div>
+            <p class="lock-title">Seats reserved for <strong>{{ timerDisplay }}</strong></p>
+            <p class="lock-sub">Complete payment before the timer expires</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── Right: Payment Form ──────────────────────────── -->
+      <div class="payment-form-col">
+        <span class="gold-rule"></span>
+        <h2 class="section-title">Payment</h2>
+
+        <!-- Contact details -->
+        <div class="form-section">
+          <h3 class="form-section-title">Contact Details</h3>
+          <p class="form-hint">Ticket confirmation will be sent here</p>
+
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input
+              type="text"
+              class="input-luxury"
+              placeholder="Enter your name"
+              [(ngModel)]="contactName"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input
+              type="email"
+              class="input-luxury"
+              placeholder="you@example.com"
+              [(ngModel)]="contactEmail"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input
+              type="tel"
+              class="input-luxury"
+              placeholder="+91 98765 43210"
+              [(ngModel)]="contactPhone"
+            />
+          </div>
+        </div>
+
+        <div class="divider" style="margin: 28px 0"></div>
+
+        <!-- Payment method -->
+        <div class="form-section">
+          <h3 class="form-section-title">Payment Method</h3>
+
+          <div class="payment-methods">
+            <label class="method-option" [class.selected]="paymentMethod === 'razorpay'">
+              <input type="radio" name="method" value="razorpay" [(ngModel)]="paymentMethod" />
+              <div class="method-inner">
+                <div class="method-icons">
+                  <span class="method-icon-tag">UPI</span>
+                  <span class="method-icon-tag">Card</span>
+                  <span class="method-icon-tag">NetBanking</span>
+                  <span class="method-icon-tag">Wallet</span>
+                </div>
+                <span class="method-name">Pay via Razorpay</span>
+                <span class="method-desc">UPI, Cards, Net Banking, Wallets</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Security badges -->
+          <div class="security-badges">
+            <div class="security-badge">
+              <span>🔐</span> 256-bit SSL encrypted
+            </div>
+            <div class="security-badge">
+              <span>🛡</span> PCI-DSS compliant
+            </div>
+            <div class="security-badge">
+              <span>✓</span> Secure checkout
+            </div>
+          </div>
+        </div>
+
+        <!-- Error message -->
+        <div class="error-banner" *ngIf="errorMsg">
+          <span>⚠</span> {{ errorMsg }}
+        </div>
+
+        <!-- Pay button -->
+        <button
+          class="btn-gold pay-btn"
+          [disabled]="isPayDisabled"
+          (click)="initiatePayment()"
+        >
+          <span *ngIf="!processing">
+            Pay ₹{{ state?.grandTotal | number:'1.0-0' }} →
+          </span>
+          <span *ngIf="processing" class="processing-text">
+            <span class="btn-spinner"></span> Processing...
+          </span>
+        </button>
+
+        <p class="pay-note">
+          By proceeding, you agree to CinemaX's
+          <a href="#">Terms of Service</a> and <a href="#">Refund Policy</a>.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>

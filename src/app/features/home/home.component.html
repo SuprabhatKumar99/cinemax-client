@@ -1,0 +1,145 @@
+<!-- src/app/features/home/home.component.html -->
+
+<!-- ─── Hero ──────────────────────────────────────────────────── -->
+<section class="hero" [style.backgroundImage]="heroGradient">
+  <div class="hero-bg-texture"></div>
+
+  <div class="hero-content page-container">
+    <div class="hero-eyebrow label-caps">
+      <span class="gold-dot"></span> Now Showing in Select Theaters
+    </div>
+
+    <h1 class="hero-title display-title fade-up">
+      Cinema at its<br><em>finest.</em>
+    </h1>
+
+    <p class="hero-subtitle fade-up">
+      Book seats at the world's finest cinemas.<br>
+      Curated experiences. Reserved seating. Unforgettable films.
+    </p>
+
+    <div class="hero-actions fade-up">
+      <button class="btn-gold" routerLink="/movies">
+        <span>Explore Films</span>
+        <span class="btn-arrow">→</span>
+      </button>
+      <button class="btn-outline" routerLink="/movies/coming-soon">Coming Soon</button>
+    </div>
+
+    <!-- Quick stats -->
+    <div class="hero-stats fade-up">
+      <div class="stat">
+        <span class="stat-number">250+</span>
+        <span class="stat-label">Films</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-number">48</span>
+        <span class="stat-label">Theaters</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-number">12</span>
+        <span class="stat-label">Cities</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Decorative film strip -->
+  <div class="film-strip-right"></div>
+</section>
+
+<!-- ─── Genre Filter ──────────────────────────────────────────── -->
+<section class="genre-section page-container">
+  <div class="genre-scroll">
+    <button
+      *ngFor="let g of genres"
+      class="genre-pill"
+      [class.active]="activeGenre === g.value"
+      (click)="setGenre(g.value)"
+    >
+      {{ g.icon }} {{ g.label }}
+    </button>
+  </div>
+</section>
+
+<!-- ─── Now Showing ───────────────────────────────────────────── -->
+<section class="movies-section section-spacing">
+  <div class="page-container">
+
+    <div class="section-header">
+      <div>
+        <span class="gold-rule"></span>
+        <h2 class="section-title">Now Showing</h2>
+      </div>
+      <a routerLink="/movies" class="see-all">View all →</a>
+    </div>
+
+    <!-- Loading state -->
+    <div class="movies-grid" *ngIf="loading">
+      <div class="movie-card-skeleton shimmer" *ngFor="let i of [1,2,3,4,5,6]"></div>
+    </div>
+
+    <!-- Movies grid -->
+    <div class="movies-grid" *ngIf="!loading">
+      <div
+        class="movie-card card-luxury"
+        *ngFor="let movie of movies; let i = index"
+        [style.animationDelay]="i * 60 + 'ms'"
+        (click)="openMovie(movie)"
+      >
+        <!-- Poster -->
+        <div class="card-poster">
+          <img
+            [src]="movie.posterUrl || '/assets/poster-placeholder.svg'"
+            [alt]="movie.title"
+            loading="lazy"
+          />
+          <div class="card-overlay">
+            <button class="card-book-btn btn-gold" (click)="bookMovie(movie, $event)">
+              Book Tickets
+            </button>
+          </div>
+          <span class="card-certificate badge badge-gray">{{ movie.certificate }}</span>
+          <span class="card-rating">
+            <span class="star-rating">★</span> {{ movie.imdbRating | number:'1.1-1' }}
+          </span>
+        </div>
+
+        <!-- Info -->
+        <div class="card-info">
+          <h3 class="card-title">{{ movie.title }}</h3>
+          <p class="card-meta">
+            {{ movie.durationMinutes }}m &nbsp;·&nbsp;
+            {{ movie.language }}
+          </p>
+          <div class="card-genres">
+            <span class="badge badge-gold" *ngFor="let g of movie.genres.slice(0,2)">{{ g }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty state -->
+    <div class="empty-state" *ngIf="!loading && movies.length === 0">
+      <p>No movies found for the selected genre.</p>
+      <button class="btn-ghost" (click)="setGenre('')">Clear filter</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── Coming Soon Banner ────────────────────────────────────── -->
+<section class="coming-soon-banner">
+  <div class="page-container">
+    <div class="banner-inner">
+      <div class="banner-text">
+        <span class="label-caps">Upcoming Releases</span>
+        <h2 class="section-title" style="margin-top: 8px;">Don't miss what's next</h2>
+      </div>
+      <button class="btn-outline" routerLink="/movies/coming-soon">
+        View Schedule →
+      </button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,206 @@
+.help-page {
+  padding-top: 116px;
+  padding-bottom: 80px;
+}
+
+.help-hero {
+  max-width: 760px;
+  margin-bottom: 34px;
+}
+
+.help-hero h1 {
+  margin: 10px 0;
+}
+
+.help-hero p {
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.payment-notice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 24px;
+  border-color: rgba(240, 180, 41, 0.22);
+  background: linear-gradient(135deg, rgba(240, 180, 41, 0.08), var(--bg-elevated));
+}
+
+.notice-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--gold-dim);
+  border: 1px solid rgba(240, 180, 41, 0.25);
+  color: var(--gold-400);
+  font-weight: 700;
+}
+
+.payment-notice h2,
+.support-card h2 {
+  margin: 5px 0;
+  font-size: 18px;
+}
+
+.payment-notice p,
+.support-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  font-size: 13px;
+}
+
+.help-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.category-panel {
+  display: grid;
+  gap: 6px;
+  position: sticky;
+  top: 92px;
+}
+
+.category-panel .label-caps {
+  padding: 4px 12px 10px;
+}
+
+.category-panel button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-secondary);
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.category-panel button:hover,
+.category-panel button.active {
+  color: var(--gold-400);
+  background: var(--gold-dim);
+  border-color: rgba(240, 180, 41, 0.15);
+}
+
+.faq-header {
+  margin-bottom: 14px;
+}
+
+.faq-header h2 {
+  margin: 6px 0;
+  font-size: 24px;
+}
+
+.faq-list {
+  display: grid;
+  gap: 8px;
+}
+
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.faq-item.open {
+  border-color: rgba(240, 180, 41, 0.2);
+}
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 18px;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.faq-plus {
+  flex: 0 0 auto;
+  color: var(--gold-400);
+  font-size: 20px;
+}
+
+.faq-answer {
+  padding: 0 18px 18px;
+}
+
+.faq-answer p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.support-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+@media (max-width: 760px) {
+  .help-page {
+    padding-top: 88px;
+  }
+
+  .payment-notice,
+  .support-card {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .payment-notice .btn-outline,
+  .support-card .btn-gold {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .help-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .category-panel {
+    position: static;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .category-panel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-panel .label-caps {
+    display: none;
+  }
+
+  .category-panel button {
+    flex: 0 0 auto;
+    width: auto;
+    gap: 14px;
+  }
+}

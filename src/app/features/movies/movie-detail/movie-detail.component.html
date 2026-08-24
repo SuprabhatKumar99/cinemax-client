@@ -1,0 +1,176 @@
+<!-- src/app/features/movies/movie-detail/movie-detail.component.html -->
+<div class="movie-detail-page" *ngIf="movie">
+
+  <!-- ─── Hero Backdrop ──────────────────────────── -->
+  <div class="movie-hero" [style.backgroundImage]="'url(' + movie.posterUrl + ')'">
+    <div class="hero-gradient"></div>
+
+    <div class="page-container hero-content">
+      <div class="hero-poster">
+        <img [src]="movie.posterUrl || '/assets/poster-placeholder.svg'" [alt]="movie.title" />
+        <div class="poster-badge" *ngIf="movie.status === 'NOW_SHOWING'">
+          <span class="badge badge-green">● Now Showing</span>
+        </div>
+        <div class="poster-badge" *ngIf="movie.status === 'COMING_SOON'">
+          <span class="badge badge-gold">Coming Soon</span>
+        </div>
+      </div>
+
+      <div class="hero-info fade-up">
+        <div class="movie-certificate badge badge-gray">{{ movie.certificate }}</div>
+        <h1 class="movie-title display-title">{{ movie.title }}</h1>
+
+        <div class="movie-quick-facts">
+          <span class="fact">
+            <span class="star-rating">★</span> {{ movie.imdbRating | number:'1.1-1' }} IMDb
+          </span>
+          <span class="fact-dot">·</span>
+          <span class="fact">{{ movie.durationMinutes }}m</span>
+          <span class="fact-dot">·</span>
+          <span class="fact">{{ movie.language }}</span>
+          <span class="fact-dot">·</span>
+          <span class="fact">{{ movie.releaseDate | date:'yyyy' }}</span>
+        </div>
+
+        <div class="movie-genres">
+          <span class="badge badge-gold" *ngFor="let g of movie.genres">{{ g }}</span>
+        </div>
+
+        <p class="movie-description">{{ movie.description }}</p>
+
+        <div class="movie-cast" *ngIf="movie.castMembers?.length">
+          <span class="label-caps">Starring</span>
+          <p class="cast-names">{{ movie.castMembers.slice(0, 4).join(' · ') }}</p>
+        </div>
+
+        <div class="movie-languages" *ngIf="(movie.languages?.length ?? 0) > 1">
+          <span class="label-caps">Available in</span>
+          <div class="lang-pills">
+            <span
+              class="lang-pill"
+              *ngFor="let lang of movie.languages"
+              [class.active]="selectedLanguage === lang"
+              (click)="selectLanguage(lang)"
+            >{{ lang }}</span>
+          </div>
+        </div>
+
+        <div class="movie-actions">
+          <button class="btn-gold book-now-btn" (click)="scrollToShowtimes()">
+            Book Tickets →
+          </button>
+          <button class="btn-outline trailer-btn" *ngIf="movie.trailerUrl" (click)="openTrailer()">
+            ▶ Watch Trailer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Showtimes Section ──────────────────────── -->
+  <section class="showtimes-section" id="showtimes">
+    <div class="page-container">
+
+      <div class="showtimes-header">
+        <div>
+          <span class="gold-rule"></span>
+          <h2 class="section-title">Select Showtime</h2>
+        </div>
+      </div>
+
+      <!-- City picker -->
+      <div class="city-picker">
+        <label class="label-caps">Your City</label>
+        <div class="city-tabs">
+          <button
+            *ngFor="let city of availableCities"
+            class="city-tab"
+            [class.active]="selectedCity === city"
+            (click)="selectCity(city)"
+          >{{ city }}</button>
+        </div>
+      </div>
+
+      <!-- Date picker -->
+      <div class="date-picker">
+        <button
+          *ngFor="let d of dateOptions"
+          class="date-tab"
+          [class.active]="selectedDate === d.value"
+          (click)="selectDate(d.value)"
+        >
+          <span class="date-day">{{ d.day }}</span>
+          <span class="date-num">{{ d.date }}</span>
+          <span class="date-month">{{ d.month }}</span>
+        </button>
+      </div>
+
+      <!-- Loading -->
+      <div class="shows-loading" *ngIf="loadingShows">
+        <div class="loading-spinner"></div>
+      </div>
+
+      <!-- Theater + show list -->
+      <div class="theater-list" *ngIf="!loadingShows">
+
+        <div class="no-shows" *ngIf="groupedShows.length === 0">
+          <p>No shows available for this date in {{ selectedCity }}.</p>
+          <p style="color: var(--text-muted); font-size: 13px; margin-top: 8px;">
+            Try a different city or date.
+          </p>
+        </div>
+
+        <div class="theater-card" *ngFor="let group of groupedShows">
+          <div class="theater-info">
+            <div>
+              <h3 class="theater-name">{{ group.theaterName }}</h3>
+              <p class="theater-locality">{{ group.locality }}</p>
+            </div>
+            <div class="theater-meta">
+              <span class="badge badge-gray" *ngFor="let f of group.formats">{{ f }}</span>
+            </div>
+          </div>
+
+          <div class="showtime-row">
+            <button
+              *ngFor="let show of group.shows"
+              class="showtime-btn"
+              [class.housefull]="show.status === 'HOUSEFULL'"
+              [class.filling]="show.availableSeats < 20 && show.status !== 'HOUSEFULL'"
+              [disabled]="show.status === 'HOUSEFULL' || show.status === 'CANCELLED'"
+              (click)="selectShow(show)"
+            >
+              <span class="showtime-time">{{ show.startTime | date:'hh:mm a' }}</span>
+              <span class="showtime-format">{{ show.screenType }}</span>
+              <span class="showtime-avail" [ngClass]="getAvailClass(show)">
+                {{ getAvailLabel(show) }}
+              </span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <div class="trailer-backdrop" *ngIf="trailerOpen" (click)="closeTrailer()">
+    <div class="trailer-modal" (click)="$event.stopPropagation()">
+      <button type="button" class="trailer-close" (click)="closeTrailer()">✕</button>
+      <div class="trailer-frame">
+        <iframe
+          *ngIf="trailerEmbedUrl"
+          [src]="trailerEmbedUrl"
+          title="Movie trailer"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Loading state -->
+<div class="page-loading" *ngIf="!movie">
+  <div class="loading-spinner"></div>
+</div>

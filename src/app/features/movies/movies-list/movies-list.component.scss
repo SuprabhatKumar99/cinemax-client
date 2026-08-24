@@ -1,0 +1,283 @@
+// src/app/features/movies/movies-list/movies-list.component.scss
+.movies-list-page {
+  min-height: 100vh;
+  background: var(--bg-void);
+  padding: 100px 0 80px;
+}
+
+.list-header {
+  margin-bottom: 28px;
+}
+
+.count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold-dim);
+  border: 1px solid rgba(240,180,41,0.2);
+  color: var(--gold-400);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 20px;
+  margin-left: 12px;
+  vertical-align: middle;
+}
+
+// ─── Filters bar ─────────────────────────────────────────────
+.filters-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  align-items: center;
+}
+
+.search-wrapper {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+}
+
+.search-icon-inline {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-style: normal;
+  font-size: 18px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  padding-left: 46px !important;
+  padding-right: 36px !important;
+}
+
+.clear-search {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 4px;
+  &:hover { color: var(--text-primary); }
+}
+
+.filter-select {
+  width: auto;
+  min-width: 150px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235a5548' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+  appearance: none;
+
+  option {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+  }
+}
+
+// ─── Active filter pills ──────────────────────────────────────
+.active-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.active-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background: var(--gold-dim);
+  border: 1px solid rgba(240,180,41,0.2);
+  border-radius: 100px;
+  font-size: 13px;
+  color: var(--gold-300);
+
+  button {
+    background: none;
+    border: none;
+    color: var(--gold-500);
+    cursor: pointer;
+    font-size: 11px;
+    padding: 0;
+    line-height: 1;
+    &:hover { color: var(--gold-300); }
+  }
+}
+
+// ─── Movie grid ───────────────────────────────────────────────
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+  margin-bottom: 48px;
+}
+
+.movie-card {
+  cursor: pointer;
+  animation: fadeUp 0.4s ease both;
+}
+
+.card-poster {
+  position: relative;
+  aspect-ratio: 2/3;
+  overflow: hidden;
+  background: var(--bg-elevated);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease-smooth);
+  }
+
+  .card-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5,5,7,0.75);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .card-book-btn {
+    width: 100%;
+    justify-content: center;
+    font-size: 12px;
+    padding: 9px;
+  }
+
+  .card-cert {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+  }
+
+  .card-rating {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(5,5,7,0.8);
+    border: 1px solid rgba(240,180,41,0.2);
+    border-radius: 20px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .card-status {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+  }
+}
+
+.movie-card:hover .card-poster img    { transform: scale(1.06); }
+.movie-card:hover .card-overlay        { opacity: 1; }
+
+.card-info {
+  padding: 12px 12px 14px;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.card-genres {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+// Skeleton
+.skeleton-card {
+  border-radius: var(--radius-lg);
+  aspect-ratio: 2/3;
+  background: var(--bg-card);
+}
+
+// ─── No results ───────────────────────────────────────────────
+.no-results {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  .no-results-icon { font-size: 52px; filter: grayscale(1) opacity(0.4); }
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--text-primary);
+  }
+
+  p { font-size: 14px; color: var(--text-muted); }
+}
+
+// ─── Pagination ───────────────────────────────────────────────
+.list-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding-top: 16px;
+}
+
+.page-btn {
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover:not(:disabled) {
+    border-color: var(--gold-400);
+    color: var(--gold-400);
+    background: var(--gold-dim);
+  }
+
+  &:disabled { opacity: 0.3; cursor: not-allowed; }
+}
+
+.page-info {
+  font-size: 13px;
+  color: var(--text-muted);
+  min-width: 120px;
+  text-align: center;
+}

@@ -1,0 +1,67 @@
+<div class="help-page page-container">
+  <header class="help-hero">
+    <span class="gold-rule"></span>
+    <span class="label-caps">CinemaX Support</span>
+    <h1 class="display-title">How can we help?</h1>
+    <p>Find quick answers about payments, bookings, seats, accounts and showtimes.</p>
+  </header>
+
+  <section class="payment-notice panel">
+    <div class="notice-icon">₹</div>
+    <div>
+      <span class="label-caps">Payment issue?</span>
+      <h2>Payment successful but verification failed?</h2>
+      <p>
+        Check <strong>My Bookings</strong> before making another payment. Keep your payment ID,
+        order ID and booking reference if you need support.
+      </p>
+    </div>
+    <a routerLink="/bookings" class="btn-outline">My Bookings</a>
+  </section>
+
+  <div class="help-layout">
+    <aside class="category-panel panel">
+      <span class="label-caps">Help topics</span>
+      <button
+        type="button"
+        *ngFor="let category of categories"
+        [class.active]="activeCategory === category"
+        (click)="selectCategory(category)"
+      >
+        <span>{{ category }}</span>
+        <span>→</span>
+      </button>
+    </aside>
+
+    <main class="faq-panel">
+      <div class="faq-header">
+        <span class="label-caps">Frequently asked</span>
+        <h2>{{ activeCategory }}</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item" *ngFor="let item of activeItems; let i = index" [class.open]="openIndex === i">
+          <button type="button" class="faq-question" (click)="toggle(i)" [attr.aria-expanded]="openIndex === i">
+            <span>{{ item.question }}</span>
+            <span class="faq-plus">{{ openIndex === i ? '−' : '+' }}</span>
+          </button>
+          <div class="faq-answer" *ngIf="openIndex === i">
+            <p>{{ item.answer }}</p>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <section class="support-card panel">
+    <div>
+      <span class="label-caps">Still need help?</span>
+      <h2>Keep your payment details ready.</h2>
+      <p>
+        For payment problems, support may ask for your booking reference, payment ID,
+        order ID and a screenshot of the payment result. Never share your password or OTP.
+      </p>
+    </div>
+    <a routerLink="/bookings" class="btn-gold">View My Bookings</a>
+  </section>
+</div>

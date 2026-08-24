@@ -1,0 +1,123 @@
+<!-- src/app/features/booking/confirmation/confirmation.component.html -->
+<div class="confirmation-page">
+  <div class="page-container">
+
+    <!-- Success animation -->
+    <div class="success-hero fade-up" *ngIf="booking">
+      <div class="success-ring">
+        <div class="success-checkmark">✓</div>
+      </div>
+      <h1 class="success-title">Booking Confirmed!</h1>
+      <p class="success-sub">Your tickets are ready. See you at the show!</p>
+    </div>
+
+    <!-- Ticket card -->
+    <div class="ticket-card fade-up" *ngIf="booking" style="animation-delay: 200ms">
+
+      <!-- Ticket top section -->
+      <div class="ticket-top">
+        <div class="ticket-movie-info">
+          <img
+            [src]="booking.showSnapshot.moviePosterUrl || '/assets/poster-placeholder.svg'"
+            class="ticket-poster"
+            [alt]="booking.showSnapshot.movieTitle"
+          />
+          <div>
+            <div class="ticket-movie-title">{{ booking.showSnapshot.movieTitle }}</div>
+            <div class="ticket-meta-row">
+              <span>{{ booking.showSnapshot.theaterName }}</span>
+              <span class="dot">·</span>
+              <span>{{ booking.showSnapshot.theaterCity }}</span>
+            </div>
+            <div class="ticket-meta-row">
+              <span>{{ booking.showSnapshot.screenName }}</span>
+              <span class="dot">·</span>
+              <span>{{ booking.showSnapshot.screenType }}</span>
+            </div>
+            <div class="ticket-meta-row highlight">
+              <span>{{ booking.showSnapshot.startTime | date:'EEEE, dd MMMM yyyy' }}</span>
+            </div>
+            <div class="ticket-meta-row highlight">
+              <span>{{ booking.showSnapshot.startTime | date:'hh:mm a' }}</span>
+              <span class="dot">·</span>
+              <span>{{ booking.showSnapshot.language }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ticket-ref-block">
+          <span class="label-caps">Booking Ref</span>
+          <div class="ticket-ref">{{ booking.bookingRef }}</div>
+        </div>
+      </div>
+
+      <!-- Ticket tear line -->
+      <div class="ticket-tear">
+        <div class="tear-circle left"></div>
+        <div class="tear-line"></div>
+        <div class="tear-circle right"></div>
+      </div>
+
+      <!-- Ticket bottom section -->
+      <div class="ticket-bottom">
+
+        <div class="ticket-seats">
+          <span class="label-caps">Seats</span>
+          <div class="seats-chips">
+            <span
+              class="seat-chip"
+              *ngFor="let seat of booking.seats"
+              [class.vip]="seat.seatType === 'VIP'"
+              [class.premium]="seat.seatType === 'PREMIUM'"
+            >
+              {{ seat.seatId }}
+            </span>
+          </div>
+        </div>
+
+        <div class="ticket-qr">
+          <img
+            [src]="booking.qrCodeUrl"
+            alt="QR Code"
+            class="qr-image"
+          />
+          <p class="qr-label">Show at the gate</p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Amount paid -->
+    <div class="amount-paid fade-up" *ngIf="booking" style="animation-delay: 300ms">
+      <span class="amount-label">Total Paid</span>
+      <span class="amount-value">₹{{ booking.grandTotal | number:'1.0-0' }}</span>
+    </div>
+
+    <!-- Actions -->
+    <div class="confirmation-actions fade-up" *ngIf="booking" style="animation-delay: 400ms">
+      <button class="btn-gold" (click)="downloadTicket()">
+        ⬇ Download Ticket
+      </button>
+      <button class="btn-outline" routerLink="/bookings">
+        My Bookings
+      </button>
+      <button class="btn-ghost" routerLink="/">
+        Browse More Movies
+      </button>
+    </div>
+
+    <!-- Loading state -->
+    <div class="conf-loading" *ngIf="!booking && !errorMsg">
+      <div class="loading-spinner"></div>
+      <p>Loading your ticket...</p>
+    </div>
+
+    <!-- Error state -->
+    <div class="conf-error" *ngIf="errorMsg">
+      <p>{{ errorMsg }}</p>
+      <button class="btn-outline" routerLink="/bookings">View My Bookings</button>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,242 @@
+<!-- src/app/features/booking/seat-selection/seat-selection.component.html -->
+<div class="seat-page">
+
+  <!-- Show info header -->
+  <div class="show-header">
+    <div class="page-container">
+      <button class="btn-ghost back-btn" (click)="goBack()">← Back</button>
+
+      <div class="show-info" *ngIf="show">
+        <div class="show-poster">
+          <img [src]="show.moviePosterUrl || '/assets/poster-placeholder.svg'" [alt]="show.movieTitle" />
+        </div>
+        <div class="show-details">
+          <span class="label-caps">Select Your Seats</span>
+          <h1 class="show-title">{{ show.movieTitle }}</h1>
+          <div class="show-meta">
+            <span class="show-meta-item">
+              <span class="meta-icon">🏛</span> {{ show.theaterName }}, {{ show.city }}
+            </span>
+            <span class="show-meta-item">
+              <span class="meta-icon">🎬</span> {{ show.screenName }} · {{ show.screenType }}
+            </span>
+            <span class="show-meta-item">
+              <span class="meta-icon">📅</span> {{ show.startTime | date:'EEE, dd MMM' }}
+            </span>
+            <span class="show-meta-item">
+              <span class="meta-icon">⏰</span> {{ show.startTime | date:'hh:mm a' }}
+            </span>
+            <span class="show-meta-item">
+              <span class="meta-icon">🗣</span> {{ show.language }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main seat selection area -->
+  <div class="seat-area page-container">
+
+    <div class="seat-layout-wrapper">
+
+      <!-- Screen indicator -->
+      <div class="screen-indicator">
+        <div class="screen-bar"></div>
+        <span class="screen-label label-caps">Screen · All Eyes This Way</span>
+      </div>
+
+      <!-- Loading state -->
+      <div class="seats-loading" *ngIf="loadingSeats">
+        <div class="loading-spinner"></div>
+        <p>Fetching seat availability...</p>
+      </div>
+
+      <!-- Seat grid -->
+      <div class="seat-grid" *ngIf="!loadingSeats">
+
+        <!-- VIP section -->
+        <div class="seat-section" *ngIf="vipRows.length > 0">
+          <div class="section-label-row">
+            <span class="section-label-text">♛ VIP</span>
+            <span class="section-price">₹{{ show?.pricing?.['VIP'] | number:'1.0-0' }}</span>
+          </div>
+          <div class="seat-row" *ngFor="let row of vipRows">
+            <span class="row-label">{{ row.label }}</span>
+            <div class="seats-in-row">
+              <button
+                *ngFor="let seat of row.seats"
+                class="seat seat-vip"
+                [class.available]="seat.state === 'AVAILABLE'"
+                [class.selected]="isSelected(seat.seatId)"
+                [class.booked]="seat.state === 'BOOKED'"
+                [class.locked]="seat.state === 'LOCKED'"
+                [disabled]="seat.state !== 'AVAILABLE'"
+                [title]="getSeatTooltip(seat)"
+                (click)="toggleSeat(seat)"
+              >
+                <span class="seat-inner">{{ seat.seatNumber }}</span>
+              </button>
+            </div>
+            <span class="row-label">{{ row.label }}</span>
+          </div>
+        </div>
+
+        <!-- Gap -->
+        <div class="aisle-gap" *ngIf="vipRows.length > 0"></div>
+
+        <!-- Premium section -->
+        <div class="seat-section" *ngIf="premiumRows.length > 0">
+          <div class="section-label-row">
+            <span class="section-label-text">◈ Premium</span>
+            <span class="section-price">₹{{ show?.pricing?.['PREMIUM'] | number:'1.0-0' }}</span>
+          </div>
+          <div class="seat-row" *ngFor="let row of premiumRows">
+            <span class="row-label">{{ row.label }}</span>
+            <div class="seats-in-row">
+              <button
+                *ngFor="let seat of row.seats"
+                class="seat seat-premium"
+                [class.available]="seat.state === 'AVAILABLE'"
+                [class.selected]="isSelected(seat.seatId)"
+                [class.booked]="seat.state === 'BOOKED'"
+                [class.locked]="seat.state === 'LOCKED'"
+                [disabled]="seat.state !== 'AVAILABLE'"
+                [title]="getSeatTooltip(seat)"
+                (click)="toggleSeat(seat)"
+              >
+                <span class="seat-inner">{{ seat.seatNumber }}</span>
+              </button>
+            </div>
+            <span class="row-label">{{ row.label }}</span>
+          </div>
+        </div>
+
+        <!-- Gap -->
+        <div class="aisle-gap" *ngIf="premiumRows.length > 0"></div>
+
+        <!-- Regular section -->
+        <div class="seat-section">
+          <div class="section-label-row">
+            <span class="section-label-text">◻ Regular</span>
+            <span class="section-price">₹{{ show?.pricing?.['REGULAR'] | number:'1.0-0' }}</span>
+          </div>
+          <div class="seat-row" *ngFor="let row of regularRows">
+            <span class="row-label">{{ row.label }}</span>
+            <div class="seats-in-row">
+              <button
+                *ngFor="let seat of row.seats"
+                class="seat seat-regular"
+                [class.available]="seat.state === 'AVAILABLE'"
+                [class.selected]="isSelected(seat.seatId)"
+                [class.booked]="seat.state === 'BOOKED'"
+                [class.locked]="seat.state === 'LOCKED'"
+                [disabled]="seat.state !== 'AVAILABLE'"
+                [title]="getSeatTooltip(seat)"
+                (click)="toggleSeat(seat)"
+              >
+                <span class="seat-inner">{{ seat.seatNumber }}</span>
+              </button>
+            </div>
+            <span class="row-label">{{ row.label }}</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Legend -->
+      <div class="seat-legend">
+        <div class="legend-item">
+          <div class="legend-swatch available-swatch"></div>
+          <span>Available</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-swatch selected-swatch"></div>
+          <span>Selected</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-swatch booked-swatch"></div>
+          <span>Booked</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-swatch vip-swatch"></div>
+          <span>VIP</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ─── Booking Summary Sidebar ─────────────────────────── -->
+    <div class="booking-summary" [class.has-seats]="selectedSeats.length > 0">
+
+      <div class="summary-header">
+        <span class="gold-rule"></span>
+        <h3>Booking Summary</h3>
+      </div>
+
+      <!-- Empty state -->
+      <div class="summary-empty" *ngIf="selectedSeats.length === 0">
+        <div class="empty-icon">🎟</div>
+        <p>Select your seats<br>to see the summary</p>
+        <p class="summary-hint">You can select up to 10 seats</p>
+      </div>
+
+      <!-- Selected seats -->
+      <div class="summary-seats" *ngIf="selectedSeats.length > 0">
+
+        <div class="summary-show-info">
+          <p class="summary-movie">{{ show?.movieTitle }}</p>
+          <p class="summary-time">{{ show?.startTime | date:'EEE dd MMM · hh:mm a' }}</p>
+        </div>
+
+        <div class="divider" style="margin: 16px 0"></div>
+
+        <div class="summary-seat-list">
+          <div class="summary-seat-row" *ngFor="let seat of selectedSeats">
+            <div class="summary-seat-info">
+              <span class="summary-seat-id">{{ seat.seatId }}</span>
+              <span class="badge badge-gold" style="font-size:10px">{{ seat.seatType }}</span>
+            </div>
+            <span class="summary-seat-price">₹{{ seat.price | number:'1.0-0' }}</span>
+          </div>
+        </div>
+
+        <div class="divider-gold" style="margin: 16px 0"></div>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>₹{{ subtotal | number:'1.0-0' }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Convenience fee (2%)</span>
+          <span>₹{{ convenienceFee | number:'1.0-0' }}</span>
+        </div>
+
+        <div class="summary-total">
+          <span>Total</span>
+          <span class="total-amount">₹{{ grandTotal | number:'1.0-0' }}</span>
+        </div>
+
+        <!-- Lock timer -->
+        <div class="lock-timer" *ngIf="lockToken">
+          <span class="timer-icon">⏱</span>
+          <span>Seats locked for <strong>{{ timerDisplay }}</strong></span>
+        </div>
+
+        <button
+          class="btn-gold proceed-btn"
+          [disabled]="isProceedDisabled"
+          (click)="proceedToPayment()"
+        >
+          <span *ngIf="!locking">Proceed to Payment →</span>
+          <span *ngIf="locking">Locking seats...</span>
+        </button>
+
+        <p class="summary-note">
+          Your seats will be held for 5 minutes after locking
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,199 @@
+<!-- src/app/features/auth/auth.component.html -->
+<div class="auth-page">
+
+  <!-- Left panel — decorative cinema visual -->
+  <div class="auth-visual">
+    <div class="visual-overlay"></div>
+    <div class="visual-content">
+      <div class="visual-logo">
+        <span class="logo-mark">✦</span>
+        <span class="logo-text">CINE<em>MAX</em></span>
+      </div>
+      <h2 class="visual-headline">
+        Every seat.<br>Every story.<br><em>Reserved for you.</em>
+      </h2>
+      <div class="visual-stats">
+        <div class="vs">
+          <span class="vs-num">250+</span>
+          <span class="vs-label">Films</span>
+        </div>
+        <div class="vs-dot"></div>
+        <div class="vs">
+          <span class="vs-num">48</span>
+          <span class="vs-label">Theaters</span>
+        </div>
+        <div class="vs-dot"></div>
+        <div class="vs">
+          <span class="vs-num">12</span>
+          <span class="vs-label">Cities</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right panel — form -->
+  <div class="auth-form-panel">
+    <div class="auth-form-wrapper">
+
+      <!-- Tab switcher -->
+      <div class="auth-tabs">
+        <button
+          class="auth-tab"
+          [class.active]="mode === 'login'"
+          (click)="mode = 'login'; clearForm()"
+        >Sign In</button>
+        <button
+          class="auth-tab"
+          [class.active]="mode === 'register'"
+          (click)="mode = 'register'; clearForm()"
+        >Create Account</button>
+        <div class="tab-indicator" [class.right]="mode === 'register'"></div>
+      </div>
+
+      <!-- Error / Success -->
+      <div class="auth-error" *ngIf="errorMsg">⚠ {{ errorMsg }}</div>
+      <div class="auth-success" *ngIf="successMsg">✓ {{ successMsg }}</div>
+
+      <!-- ─── Login form ──────────────────────────────────── -->
+      <form *ngIf="mode === 'login'" (ngSubmit)="login()" class="auth-form fade-up">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input
+            type="email"
+            class="input-luxury"
+            placeholder="you@example.com"
+            [(ngModel)]="email"
+            name="email"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            Password
+
+          </label>
+          <div class="input-with-toggle">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              class="input-luxury"
+              placeholder="Enter your password"
+              [(ngModel)]="password"
+              name="password"
+              required
+              autocomplete="current-password"
+            />
+            <button type="button" class="eye-btn" (click)="showPassword = !showPassword">
+              {{ showPassword ? '🙈' : '👁' }}
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-gold auth-submit" [disabled]="loading">
+          <span *ngIf="!loading">Sign In →</span>
+          <span *ngIf="loading" class="loading-dots">
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+
+      </form>
+
+      <!-- ─── Register form ───────────────────────────────── -->
+      <form *ngIf="mode === 'register'" (ngSubmit)="register()" class="auth-form fade-up">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input
+              type="text"
+              class="input-luxury"
+              placeholder="Your name"
+              [(ngModel)]="name"
+              name="name"
+              required
+              autocomplete="name"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input
+              type="tel"
+              class="input-luxury"
+              placeholder="+91 9876543210"
+              [(ngModel)]="phone"
+              name="phone"
+              autocomplete="tel"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input
+            type="email"
+            class="input-luxury"
+            placeholder="you@example.com"
+            [(ngModel)]="email"
+            name="email"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-with-toggle">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              class="input-luxury"
+              placeholder="Min. 8 characters"
+              [(ngModel)]="password"
+              name="password"
+              required
+              minlength="8"
+              autocomplete="new-password"
+            />
+            <button type="button" class="eye-btn" (click)="showPassword = !showPassword">
+              {{ showPassword ? '🙈' : '👁' }}
+            </button>
+          </div>
+          <!-- Password strength indicator -->
+          <div class="password-strength" *ngIf="password.length > 0">
+            <div class="strength-bars">
+              <div class="strength-bar" [class.active]="passwordStrength >= 1"></div>
+              <div class="strength-bar" [class.active]="passwordStrength >= 2"></div>
+              <div class="strength-bar" [class.active]="passwordStrength >= 3"></div>
+              <div class="strength-bar" [class.active]="passwordStrength >= 4"></div>
+            </div>
+            <span class="strength-label" [class]="strengthClass">{{ strengthLabel }}</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-gold auth-submit" [disabled]="loading">
+          <span *ngIf="!loading">Create Account →</span>
+          <span *ngIf="loading" class="loading-dots">
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+
+        <p class="terms-note">
+          By creating an account, you agree to our
+          <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+        </p>
+      </form>
+
+      <p class="switch-mode">
+        <span *ngIf="mode === 'login'">
+          New to CinemaX?
+          <button class="link-btn" (click)="mode = 'register'">Create account</button>
+        </span>
+        <span *ngIf="mode === 'register'">
+          Already have an account?
+          <button class="link-btn" (click)="mode = 'login'">Sign in</button>
+        </span>
+      </p>
+
+    </div>
+  </div>
+</div>

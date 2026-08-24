@@ -1,0 +1,106 @@
+<div class="admin-page page-container">
+  <header class="admin-header"><div><span class="gold-rule"></span><h1 class="display-title">Admin Console</h1><p>Management and analytics backed by the CinemaX admin APIs.</p></div></header>
+  <div class="admin-tabs"><button *ngFor="let tab of ['dashboard','movies','theaters','shows','staff']" [class.active]="activeTab === tab" (click)="activeTab = $any(tab); clearMessages()">{{ tab | titlecase }}</button></div>
+  <div class="message error" *ngIf="errorMsg">{{ errorMsg }}</div><div class="message success" *ngIf="successMsg">{{ successMsg }}</div>
+
+  <section *ngIf="activeTab === 'dashboard'">
+    <div class="range"><label>From <input type="date" [(ngModel)]="from"></label><label>To <input type="date" [(ngModel)]="to"></label><button class="btn-gold" (click)="loadDashboard()">Refresh</button></div>
+    <div class="kpis" *ngIf="kpis">
+      <div class="kpi"><span>Revenue</span><strong>₹{{ kpis.totalRevenue | number:'1.0-0' }}</strong></div><div class="kpi"><span>Bookings</span><strong>{{ kpis.totalBookings | number }}</strong></div><div class="kpi"><span>Unique Users</span><strong>{{ kpis.uniqueUsers | number }}</strong></div><div class="kpi"><span>Avg. Booking</span><strong>₹{{ kpis.avgBookingValue | number:'1.0-0' }}</strong></div><div class="kpi"><span>Seats Sold</span><strong>{{ kpis.totalSeatsSold | number }}</strong></div><div class="kpi"><span>Cancellation Rate</span><strong>{{ kpis.cancellationRate | number:'1.1-1' }}%</strong></div>
+    </div>
+    <div class="dashboard-grid">
+      <div class="panel"><h2>Daily Revenue</h2><div class="bars"><div class="bar-row" *ngFor="let d of dailyRevenue"><span>{{ d.date }}</span><div class="bar"><i [style.width.%]="d.revenue / maxRevenue() * 100"></i></div><b>₹{{ d.revenue | number:'1.0-0' }}</b></div></div></div>
+      <div class="panel"><h2>Top Movies</h2><div class="rank" *ngFor="let m of topMovies; let i=index"><span>#{{ i+1 }}</span><strong>{{ m.title }}</strong><small>₹{{ m.revenue | number:'1.0-0' }} · {{ m.seatsSold }} seats</small></div></div>
+      <div class="panel"><h2>Occupancy by Day</h2><div class="rank" *ngFor="let d of occupancyByDay"><strong>{{ d.dayOfWeek }}</strong><div class="mini-bar"><i [style.width.%]="d.avgOccupancyPct"></i></div><b>{{ d.avgOccupancyPct | number:'1.0-1' }}%</b></div></div>
+      <div class="panel"><h2>Peak Booking Hours</h2><div class="rank" *ngFor="let h of peakHours"><strong>{{ h.hour | number:'2.0-0' }}:00</strong><div class="mini-bar"><i [style.width.%]="h.bookingCount / maxPeak() * 100"></i></div><b>{{ h.bookingCount }}</b></div></div>
+    </div>
+  </section>
+
+  <section *ngIf="activeTab === 'movies'" class="panel">
+    <div class="section-head"><h2>Movie Catalogue</h2><button class="btn-outline" (click)="resetMovie()">New Movie</button></div>
+    <form class="admin-form" (ngSubmit)="saveMovie()">
+      <input class="input-luxury" placeholder="Title" [(ngModel)]="movieForm.title" name="title" required>
+      <input class="input-luxury" type="number" placeholder="Duration" [(ngModel)]="movieForm.durationMinutes" name="duration" required>
+      <input class="input-luxury" type="date" [(ngModel)]="movieForm.releaseDate" name="releaseDate" required>
+      <input class="input-luxury" placeholder="Language" [(ngModel)]="movieForm.language" name="language" required>
+      <input class="input-luxury" placeholder="Certificate" [(ngModel)]="movieForm.certificate" name="certificate">
+      <input class="input-luxury" type="number" step="0.1" min="0" max="10" placeholder="IMDb rating" [(ngModel)]="movieForm.imdbRating" name="rating">
+      <input class="input-luxury wide" placeholder="Genres, comma separated" [(ngModel)]="$any(movieForm).genres" name="genres">
+      <input class="input-luxury wide" placeholder="Cast, comma separated" [(ngModel)]="$any(movieForm).castMembers" name="cast">
+      <input class="input-luxury wide" placeholder="Languages, comma separated" [(ngModel)]="$any(movieForm).languages" name="languages">
+      <input class="input-luxury wide" placeholder="Poster URL" [(ngModel)]="movieForm.posterUrl" name="posterUrl">
+      <input class="input-luxury wide" placeholder="Trailer URL" [(ngModel)]="movieForm.trailerUrl" name="trailerUrl">
+      <select class="input-luxury" [(ngModel)]="movieForm.status" name="status"><option value="COMING_SOON">Coming Soon</option><option value="NOW_SHOWING">Now Showing</option><option value="ENDED">Ended</option></select>
+      <textarea class="input-luxury wide" placeholder="Description" [(ngModel)]="movieForm.description" name="description"></textarea>
+      <div class="form-actions wide"><button type="submit" class="btn-gold">{{ editingMovieId ? 'Update Movie' : 'Create Movie' }}</button><button type="button" class="btn-ghost" (click)="resetMovie()">Reset</button></div>
+    </form>
+    <div class="table-wrap"><table><thead><tr><th>Title</th><th>Status</th><th>Release</th><th>Rating</th><th></th></tr></thead><tbody><tr *ngFor="let movie of movies"><td>{{ movie.title }}</td><td>{{ movie.status }}</td><td>{{ movie.releaseDate }}</td><td>{{ movie.imdbRating }}</td><td class="actions"><button (click)="editMovie(movie)">Edit</button><button (click)="deleteMovie(movie)">Delete</button></td></tr></tbody></table></div>
+  </section>
+
+  <section *ngIf="activeTab === 'theaters'" class="admin-columns">
+    <div class="panel"><h2>Register Theater</h2><form class="stack" (ngSubmit)="createTheater()"><input class="input-luxury" placeholder="Name" [(ngModel)]="theaterForm.name" name="tn" required><input class="input-luxury" placeholder="City" [(ngModel)]="theaterForm.city" name="tc" required><input class="input-luxury" placeholder="Locality" [(ngModel)]="theaterForm.locality" name="tl" required><input class="input-luxury" placeholder="Address" [(ngModel)]="theaterForm.address" name="ta"><button class="btn-gold" type="submit">Create Theater</button></form></div>
+    <div class="panel"><h2>Find Theaters</h2><form class="inline-form" (ngSubmit)="searchTheaters()"><input class="input-luxury" placeholder="City" [(ngModel)]="theaterCity" name="city" required><button class="btn-outline">Search</button></form><div class="list-item" *ngFor="let t of theaters" [class.selected]="selectedTheater?.id === t.id" (click)="selectTheater(t)"><strong>{{ t.name }}</strong><span>{{ t.locality }}, {{ t.city }} · {{ t.screenCount }} screens</span></div></div>
+    <div class="panel" *ngIf="selectedTheater"><h2>Add Screen to {{ selectedTheater.name }}</h2><form class="stack" (ngSubmit)="createScreen()"><input class="input-luxury" placeholder="Screen name" [(ngModel)]="screenForm.name" name="sn" required><select class="input-luxury" [(ngModel)]="screenForm.type" name="st"><option>STANDARD</option><option>IMAX</option><option>DOLBY</option><option>FOUR_DX</option></select><input class="input-luxury" type="number" min="1" [(ngModel)]="screenForm.totalSeats" name="ss" required><button class="btn-gold">Add Screen</button></form><div class="list-item" *ngFor="let s of screens"><strong>{{ s.name }}</strong><span>{{ s.type }} · {{ s.totalSeats }} seats · {{ s.active ? 'Active' : 'Inactive' }}</span></div></div>
+  </section>
+
+  <section *ngIf="activeTab === 'shows'" class="panel"><h2>Schedule Show</h2><p class="muted">Select a movie and an existing screen. Pricing keys are the backend seat types.</p><form class="admin-form" (ngSubmit)="createShow()"><select class="input-luxury" [(ngModel)]="showForm.movieId" name="movieId" required><option value="">Movie</option><option *ngFor="let m of movies" [value]="m.id">{{ m.title }}</option></select><select class="input-luxury" [(ngModel)]="showForm.screenId" name="screenId" required><option value="">Screen</option><option *ngFor="let s of screens" [value]="s.id">{{ s.name }} · {{ s.type }}</option></select><input class="input-luxury" type="date" [(ngModel)]="showDate" name="showDate" required><input class="input-luxury" type="time" [(ngModel)]="showTime" name="showTime" required><input class="input-luxury" placeholder="Language" [(ngModel)]="showForm.language" name="language" required><input class="input-luxury" placeholder="Subtitle language" [(ngModel)]="showForm.subtitleLanguage" name="subtitle">
+    <input class="input-luxury" type="number" [(ngModel)]="showForm.pricing['REGULAR']" name="regular" placeholder="Regular">
+    <input class="input-luxury" type="number" [(ngModel)]="showForm.pricing['PREMIUM']" name="premium" placeholder="Premium">
+    <input class="input-luxury" type="number" [(ngModel)]="showForm.pricing['VIP']" name="vip" placeholder="VIP">
+    
+    <div class="form-actions wide"><button class="btn-gold">Schedule Show</button></div></form></section>
+  <section *ngIf="activeTab === 'staff'" class="staff-section">
+    <div class="section-head staff-header">
+      <div>
+        <span class="label-caps">Access management</span>
+        <h2>Staff Management</h2>
+        <p class="muted">Create and manage CinemaX staff accounts. Staff users can sign in to the dedicated operations workspace.</p>
+      </div>
+      <button class="btn-outline" type="button" (click)="resetStaff()">New Staff</button>
+    </div>
+
+    <div class="panel">
+      <form class="admin-form" (ngSubmit)="saveStaff()">
+        <input class="input-luxury" type="email" placeholder="Email" [(ngModel)]="staffForm.email" name="staffEmail" [disabled]="!!editingStaffId" required>
+        <input class="input-luxury" placeholder="Full name" [(ngModel)]="staffForm.name" name="staffName" required>
+        <input class="input-luxury" placeholder="Phone" [(ngModel)]="staffForm.phone" name="staffPhone">
+        <input class="input-luxury" type="password" placeholder="Password (new staff)" [(ngModel)]="staffForm.password" name="staffPassword" [required]="!editingStaffId" [disabled]="!!editingStaffId">
+        <label class="check-field">
+          <input type="checkbox" [(ngModel)]="staffForm.enabled" name="staffEnabled">
+          <span>Account enabled</span>
+        </label>
+        <div class="form-actions wide">
+          <button class="btn-gold" type="submit" [disabled]="loading">{{ editingStaffId ? 'Update Staff' : 'Create Staff' }}</button>
+          <button class="btn-ghost" type="button" (click)="resetStaff()">Reset</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Email</th><th>Phone</th><th>Status</th><th>Created</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let member of staff">
+              <td>{{ member.name }}</td>
+              <td>{{ member.email }}</td>
+              <td>{{ member.phone || '—' }}</td>
+              <td><span class="badge" [class.badge-gold]="member.enabled">{{ member.enabled ? 'Active' : 'Disabled' }}</span></td>
+              <td>{{ member.createdAt | date:'mediumDate' }}</td>
+              <td class="actions">
+                <button type="button" (click)="editStaff(member)">Edit</button>
+                <button type="button" *ngIf="member.enabled" (click)="disableStaff(member)">Disable</button>
+              </td>
+            </tr>
+            <tr *ngIf="!staff.length">
+              <td colspan="6" class="empty-cell">No staff accounts found.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</div>

@@ -1,0 +1,85 @@
+<div class="contact-page page-container">
+  <header class="contact-hero">
+    <span class="gold-rule"></span>
+    <span class="label-caps">CinemaX Support</span>
+    <h1 class="display-title">Contact Us</h1>
+    <p>Need help with a booking, payment, showtime or account? Our support team is here to help.</p>
+  </header>
+
+  <div class="contact-grid">
+    <section class="contact-info">
+      <article class="panel contact-card">
+        <span class="contact-icon">✉</span>
+        <div>
+          <span class="label-caps">Email</span>
+          <h2>Support</h2>
+          <a href="mailto:support@cinemax.com">support&commat;cinemax.com</a>
+          <p>For payment, booking and account-related questions.</p>
+        </div>
+      </article>
+
+      <article class="panel contact-card">
+        <span class="contact-icon">?</span>
+        <div>
+          <span class="label-caps">Help Centre</span>
+          <h2>Find an answer</h2>
+          <p>Check common questions before contacting support.</p>
+          <a routerLink="/help" class="text-link">Visit Help Centre →</a>
+        </div>
+      </article>
+
+      <article class="panel contact-card">
+        <span class="contact-icon">◷</span>
+        <div>
+          <span class="label-caps">Support Hours</span>
+          <h2>Every day</h2>
+          <p>10:00 AM – 10:00 PM</p>
+          <small>Response times may vary during peak booking periods.</small>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel contact-form-card">
+      <div class="section-head">
+        <div>
+          <span class="label-caps">Send a message</span>
+          <h2>How can we help?</h2>
+          <p class="muted">For payment issues, include your booking reference and payment details if available.</p>
+        </div>
+      </div>
+
+      <form class="contact-form" (ngSubmit)="submit()">
+        <div class="form-row">
+          <label>
+            <span>Name</span>
+            <input class="input-luxury" type="text" [(ngModel)]="form.name" name="name" required>
+          </label>
+          <label>
+            <span>Email</span>
+            <input class="input-luxury" type="email" [(ngModel)]="form.email" name="email" required>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            <span>Booking Reference <small>(optional)</small></span>
+            <input class="input-luxury" type="text" [(ngModel)]="form.bookingRef" name="bookingRef" placeholder="e.g. CX-A3F9K2">
+          </label>
+          <label>
+            <span>Subject</span>
+            <input class="input-luxury" type="text" [(ngModel)]="form.subject" name="subject" placeholder="Payment / Booking / Account" required>
+          </label>
+        </div>
+
+        <label>
+          <span>Message</span>
+          <textarea class="input-luxury" [(ngModel)]="form.message" name="message" rows="7" placeholder="Tell us what happened..." required></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button class="btn-gold" type="submit">Send to Support →</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,146 @@
+<!-- src/app/features/movies/movies-list/movies-list.component.html -->
+<div class="movies-list-page">
+  <div class="page-container">
+
+    <!-- Page header -->
+    <div class="list-header">
+      <div>
+        <span class="gold-rule"></span>
+        <h1 class="section-title">
+          {{ pageTitle }}
+          <span class="count-badge" *ngIf="!loading">{{ totalElements }}</span>
+        </h1>
+      </div>
+    </div>
+
+    <!-- Search + filters bar -->
+    <div class="filters-bar">
+
+      <!-- Search input -->
+      <div class="search-wrapper">
+        <span class="search-icon-inline">⌕</span>
+        <input
+          type="text"
+          class="input-luxury search-input"
+          placeholder="Search by title, cast, genre..."
+          [(ngModel)]="searchQuery"
+          (input)="onSearchInput()"
+          (keydown.enter)="doSearch()"
+        />
+        <button *ngIf="searchQuery" class="clear-search" (click)="clearSearch()">✕</button>
+      </div>
+
+      <!-- Genre filter -->
+      <select class="input-luxury filter-select" [(ngModel)]="selectedGenre" (change)="applyFilters()">
+        <option value="">All Genres</option>
+        <option *ngFor="let g of genreOptions" [value]="g">{{ g }}</option>
+      </select>
+
+      <!-- Language filter -->
+      <select class="input-luxury filter-select" [(ngModel)]="selectedLanguage" (change)="applyFilters()">
+        <option value="">All Languages</option>
+        <option *ngFor="let l of languageOptions" [value]="l">{{ l }}</option>
+      </select>
+
+      <!-- Sort -->
+      <select class="input-luxury filter-select" [(ngModel)]="sortBy" (change)="applyFilters()">
+        <option value="releaseDate">Latest First</option>
+        <option value="imdbRating">Top Rated</option>
+        <option value="title">A–Z</option>
+      </select>
+
+      <!-- Clear all -->
+      <button class="btn-ghost" *ngIf="hasActiveFilters" (click)="clearAllFilters()">
+        Clear filters
+      </button>
+
+    </div>
+
+    <!-- Active filter pills -->
+    <div class="active-filters" *ngIf="hasActiveFilters">
+      <span class="active-filter-pill" *ngIf="searchQuery">
+        "{{ searchQuery }}" <button (click)="clearSearch()">✕</button>
+      </span>
+      <span class="active-filter-pill" *ngIf="selectedGenre">
+        {{ selectedGenre }} <button (click)="selectedGenre = ''; applyFilters()">✕</button>
+      </span>
+      <span class="active-filter-pill" *ngIf="selectedLanguage">
+        {{ selectedLanguage }} <button (click)="selectedLanguage = ''; applyFilters()">✕</button>
+      </span>
+    </div>
+
+    <!-- Loading skeleton -->
+    <div class="movies-grid" *ngIf="loading">
+      <div class="skeleton-card shimmer" *ngFor="let i of [1,2,3,4,5,6,7,8,9,10,11,12]"></div>
+    </div>
+
+    <!-- Results grid -->
+    <div class="movies-grid fade-up" *ngIf="!loading && movies.length > 0">
+      <div
+        class="movie-card card-luxury"
+        *ngFor="let movie of movies; let i = index"
+        [style.animationDelay]="(i % 12) * 50 + 'ms'"
+        (click)="openMovie(movie)"
+      >
+        <div class="card-poster">
+          <img
+            [src]="movie.posterUrl || '/assets/poster-placeholder.svg'"
+            [alt]="movie.title"
+            loading="lazy"
+          />
+          <div class="card-overlay">
+            <button class="card-book-btn btn-gold" (click)="bookMovie(movie, $event)">
+              Book Tickets
+            </button>
+          </div>
+          <span class="card-cert badge badge-gray">{{ movie.certificate }}</span>
+          <div class="card-rating">
+            <span class="star-rating">★</span>
+            {{ movie.imdbRating | number:'1.1-1' }}
+          </div>
+          <div class="card-status" *ngIf="movie.status === 'COMING_SOON'">
+            <span class="badge badge-gold">Coming Soon</span>
+          </div>
+        </div>
+
+        <div class="card-info">
+          <h3 class="card-title">{{ movie.title }}</h3>
+          <p class="card-meta">
+            {{ $any(movie).durationMinutes }}m &nbsp;·&nbsp; {{ $any(movie).language }}
+          </p>
+          <div class="card-genres">
+            <span class="badge badge-gold" *ngFor="let g of movie.genres.slice(0, 2)">{{ g }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- No results -->
+    <div class="no-results" *ngIf="!loading && movies.length === 0">
+      <div class="no-results-icon">🔍</div>
+      <h3>No movies found</h3>
+      <p>Try adjusting your search or filters.</p>
+      <button class="btn-outline" (click)="clearAllFilters()">Clear all filters</button>
+    </div>
+
+    <!-- Pagination -->
+    <div class="list-pagination" *ngIf="!loading && totalPages > 1">
+      <button
+        class="page-btn"
+        [disabled]="currentPage === 0"
+        (click)="goToPage(currentPage - 1)"
+      >← Previous</button>
+
+      <div class="page-info">
+        Page {{ currentPage + 1 }} of {{ totalPages }}
+      </div>
+
+      <button
+        class="page-btn"
+        [disabled]="currentPage >= totalPages - 1"
+        (click)="goToPage(currentPage + 1)"
+      >Next →</button>
+    </div>
+
+  </div>
+</div>

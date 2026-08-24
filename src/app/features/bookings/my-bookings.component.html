@@ -1,0 +1,169 @@
+<!-- src/app/features/bookings/my-bookings.component.html -->
+<div class="bookings-page">
+  <div class="page-container">
+
+    <div class="bookings-header">
+      <div>
+        <span class="gold-rule"></span>
+        <h1 class="section-title">My Bookings</h1>
+      </div>
+
+      <div class="filter-tabs">
+        <button
+          *ngFor="let f of filters"
+          class="filter-tab"
+          [class.active]="activeFilter === f.value"
+          (click)="setFilter(f.value)"
+        >{{ f.label }}</button>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="bookings-loading" *ngIf="loading">
+      <div class="skeleton-card shimmer" *ngFor="let i of [1,2,3]"></div>
+    </div>
+
+    <!-- Booking cards -->
+    <div class="bookings-list" *ngIf="!loading">
+
+      <div class="empty-bookings" *ngIf="filteredBookings.length === 0">
+        <div class="empty-icon">🎟</div>
+        <h3>No bookings found</h3>
+        <p>{{ activeFilter === 'all' ? "You haven't booked any tickets yet." : 'No ' + activeFilter + ' bookings.' }}</p>
+        <button class="btn-gold" routerLink="/">Browse Movies</button>
+      </div>
+
+      <div
+        class="booking-card fade-up"
+        *ngFor="let booking of filteredBookings; let i = index"
+        [style.animationDelay]="i * 80 + 'ms'"
+        [class.confirmed]="booking.status === 'CONFIRMED'"
+        [class.cancelled]="booking.status === 'CANCELLED'"
+        [class.expired]="booking.status === 'EXPIRED'"
+      >
+        <!-- Status stripe -->
+        <div class="status-stripe" [class]="'stripe-' + booking.status.toLowerCase()"></div>
+
+        <div class="card-body">
+          <!-- Left: Poster -->
+          <div class="booking-poster">
+            <img
+              [src]="booking.showSnapshot.moviePosterUrl || '/assets/poster-placeholder.svg'"
+              [alt]="booking.showSnapshot.movieTitle"
+            />
+          </div>
+
+          <!-- Middle: Info -->
+          <div class="booking-info">
+            <div class="booking-top-row">
+              <h3 class="booking-movie">{{ booking.showSnapshot.movieTitle }}</h3>
+              <span class="status-badge" [class]="'status-' + booking.status.toLowerCase()">
+                {{ booking.status }}
+              </span>
+            </div>
+
+            <p class="booking-theater">
+              {{ booking.showSnapshot.theaterName }}, {{ booking.showSnapshot.theaterCity }}
+            </p>
+            <p class="booking-showtime">
+              {{ booking.showSnapshot.startTime | date:'EEE, dd MMM yyyy · hh:mm a' }}
+            </p>
+            <p class="booking-screen">
+              {{ booking.showSnapshot.screenName }} · {{ booking.showSnapshot.language }}
+            </p>
+
+            <div class="booking-seats">
+              <span
+                class="seat-chip-sm"
+                *ngFor="let seat of booking.seats"
+                [class.vip]="seat.seatType === 'VIP'"
+                [class.premium]="seat.seatType === 'PREMIUM'"
+              >{{ seat.seatId }}</span>
+            </div>
+          </div>
+
+          <!-- Right: Actions + amount -->
+          <div class="booking-actions">
+            <div class="booking-ref">{{ booking.bookingRef }}</div>
+            <div class="booking-amount">₹{{ booking.grandTotal | number:'1.0-0' }}</div>
+
+            <ng-container *ngIf="booking.status === 'CONFIRMED'">
+              <button
+                class="btn-gold action-btn"
+                (click)="viewTicket(booking)"
+              >View Ticket</button>
+
+              <button
+                class="btn-ghost action-btn"
+                (click)="downloadQr(booking)"
+                title="Download QR"
+              >⬇ QR</button>
+            </ng-container>
+            <ng-container *ngIf="booking.status === 'PENDING'">
+
+              <button
+                class="btn-gold action-btn"
+                (click)="payPendingBooking(booking)"
+              >
+                Pay Now
+              </button>
+
+              <button
+                class="btn-ghost action-btn cancel-btn"
+                (click)="cancelPendingBooking(booking)"
+              >
+                Cancel
+              </button>
+
+            </ng-container>
+
+            <button
+              class="btn-ghost action-btn cancel-btn"
+              *ngIf="booking.status === 'CONFIRMED'"
+              (click)="requestRefund(booking)"
+            >Refund</button>
+          </div>
+        </div>
+
+        <!-- QR expansion panel for CONFIRMED bookings -->
+        <div class="qr-panel" *ngIf="expandedId === booking.id">
+          <div class="qr-panel-inner">
+            <img [src]="booking.qrCodeUrl" class="qr-large" alt="QR" />
+            <div class="qr-instructions">
+              <p class="label-caps">Show at gate</p>
+              <p>Present this QR code or your booking reference
+                <strong>{{ booking.bookingRef }}</strong>
+                at the cinema entrance.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" *ngIf="!loading && totalPages > 1">
+      <button
+        class="page-btn"
+        [disabled]="currentPage === 0"
+        (click)="loadPage(currentPage - 1)"
+      >←</button>
+
+      <button
+        *ngFor="let p of pageNumbers"
+        class="page-btn"
+        [class.active]="p === currentPage"
+        (click)="loadPage(p)"
+      >{{ p + 1 }}</button>
+
+      <button
+        class="page-btn"
+        [disabled]="currentPage === totalPages - 1"
+        (click)="loadPage(currentPage + 1)"
+      >→</button>
+    </div>
+
+  </div>
+</div>

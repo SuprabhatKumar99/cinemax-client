@@ -1,0 +1,53 @@
+<!-- src/app/shared/components/footer/footer.component.html -->
+<footer class="footer">
+  <div class="footer-inner page-container">
+
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <span class="logo-mark">✦</span>
+        <span class="logo-text">CINE<em>MAX</em></span>
+      </div>
+      <p class="footer-tagline">Premium cinema experiences.<br>Curated for the discerning viewer.</p>
+      <div class="footer-social">
+        <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+        <a href="#" class="social-link" aria-label="Instagram">▣</a>
+        <a href="#" class="social-link" aria-label="Facebook">ƒ</a>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <div class="link-group">
+        <h4 class="link-group-title">Movies</h4>
+        <a routerLink="/movies" class="footer-link">Now Showing</a>
+        <a routerLink="/movies/coming-soon" class="footer-link">Coming Soon</a>
+        <a routerLink="/movies" class="footer-link">All Movies</a>
+      </div>
+
+      <div class="link-group">
+        <h4 class="link-group-title">Account</h4>
+        <a routerLink="/auth/login"    class="footer-link">Sign In</a>
+        <a routerLink="/auth/register" class="footer-link">Register</a>
+        <a routerLink="/bookings"      class="footer-link">My Bookings</a>
+      </div>
+
+      <div class="link-group">
+        <h4 class="link-group-title">Support</h4>
+        <a routerLink="/help" class="footer-link">Help Centre</a>
+        <a href="#" class="footer-link">Refund Policy</a>
+        <a routerLink="/contact" class="footer-link">Contact Us</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <div class="page-container footer-bottom-inner">
+      <p>© {{ year }} CinemaX. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>

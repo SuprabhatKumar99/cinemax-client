@@ -1,0 +1,55 @@
+<div class="profile-page page-container">
+  <header class="profile-header">
+    <button type="button" class="back-link" (click)="goBack()">← Back</button>
+    <span class="gold-rule"></span>
+    <h1 class="display-title">My Profile</h1>
+    <p>Manage your CinemaX account details.</p>
+  </header>
+
+  <div class="message error" *ngIf="errorMsg">{{ errorMsg }}</div>
+
+  <div class="profile-grid" *ngIf="!loading && profile">
+    <section class="panel profile-card">
+      <div class="profile-avatar">{{ profile.name?.charAt(0)?.toUpperCase() || 'U' }}</div>
+      <div>
+        <span class="label-caps">Account</span>
+        <h2>{{ profile.name }}</h2>
+        <p>{{ profile.email }}</p>
+        <span class="badge badge-gold">{{ profile.role | titlecase }}</span>
+      </div>
+    </section>
+
+    <section class="panel profile-form-card">
+      <div class="section-head">
+        <div>
+          <span class="label-caps">Personal details</span>
+          <h2>Edit profile</h2>
+        </div>
+      </div>
+
+      <form class="profile-form" (ngSubmit)="save()">
+        <label>
+          <span>Name</span>
+          <input class="input-luxury" type="text" [(ngModel)]="form.name" name="name" maxlength="50" required>
+        </label>
+        <label>
+          <span>Email</span>
+          <input class="input-luxury" type="email" [value]="profile.email" disabled>
+        </label>
+        <label>
+          <span>Phone</span>
+          <input class="input-luxury" type="tel" [(ngModel)]="form.phone" name="phone" maxlength="15" placeholder="Your phone number">
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn-gold" [disabled]="saving">
+            {{ saving ? 'Saving…' : 'Save Changes' }}
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="page-loading" *ngIf="loading">
+    <div class="loading-spinner"></div>
+  </div>
+</div>

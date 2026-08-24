@@ -1,0 +1,26 @@
+<ng-container *ngIf="dialog$ | async as dialog">
+  <div class="confirm-backdrop" (click)="cancel()">
+    <section
+      class="confirm-modal"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="dialog.title"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="confirm-icon">!</div>
+      <div class="confirm-content">
+        <span class="label-caps">Confirmation</span>
+        <h2>{{ dialog.title }}</h2>
+        <p>{{ dialog.message }}</p>
+      </div>
+      <div class="confirm-actions">
+        <button type="button" class="btn-ghost" (click)="cancel()">
+          {{ dialog.cancelLabel }}
+        </button>
+        <button type="button" class="btn-gold" (click)="confirm()">
+          {{ dialog.confirmLabel }}
+        </button>
+      </div>
+    </section>
+  </div>
+</ng-container>

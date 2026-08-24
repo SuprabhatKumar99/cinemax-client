@@ -1,0 +1,78 @@
+<!-- src/app/shared/components/navbar/navbar.component.html -->
+<nav class="navbar" [class.scrolled]="isScrolled">
+  <div class="nav-inner page-container">
+
+    <!-- Logo -->
+    <a routerLink="/" class="nav-logo">
+      <span class="logo-mark">✦</span>
+      <span class="logo-text">CINE<em>MAX</em></span>
+    </a>
+
+    <!-- Search bar -->
+    <div class="nav-search" [class.focused]="searchFocused">
+      <i class="search-icon">⌕</i>
+      <input
+        type="text"
+        placeholder="Search movies, genres, cast..."
+        [(ngModel)]="searchQuery"
+        (focus)="searchFocused = true"
+        (blur)="onSearchBlur()"
+        (input)="onSearch()"
+        (keydown.enter)="goToSearch()"
+        autocomplete="off"
+      />
+      <button *ngIf="searchQuery" class="search-clear" (click)="clearSearch()">✕</button>
+
+      <!-- Autocomplete dropdown -->
+      <div class="search-dropdown" *ngIf="searchFocused && suggestions.length">
+        <button
+          *ngFor="let s of suggestions"
+          class="suggestion-item"
+          (mousedown)="selectSuggestion(s)"
+        >
+          <span class="suggestion-icon">🎬</span>
+          {{ s }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Nav links -->
+    <div class="nav-links">
+      <a routerLink="/movies" routerLinkActive="active" class="nav-link">Now Showing</a>
+      <a routerLink="/movies/coming-soon" routerLinkActive="active" class="nav-link">Coming Soon</a>
+
+      <ng-container *ngIf="!isLoggedIn">
+        <a routerLink="/auth/login" class="btn-outline" style="padding: 8px 18px; font-size: 13px;">
+          Sign In
+        </a>
+      </ng-container>
+
+      <!-- User menu — no Angular Material needed, plain dropdown -->
+      <ng-container *ngIf="isLoggedIn">
+        <div class="user-menu-wrapper">
+          <button class="user-btn" (click)="toggleUserMenu()">
+            <span class="user-avatar">{{ userInitial }}</span>
+          </button>
+          <div class="user-dropdown" *ngIf="userMenuOpen">
+            <a *ngIf="isAdmin" routerLink="/admin" class="dropdown-item" (click)="userMenuOpen = false">⚙ Admin Console</a>
+            <a *ngIf="isStaff || isAdmin" routerLink="/staff" class="dropdown-item" (click)="userMenuOpen = false">◉ Staff Workspace</a>
+            <a routerLink="/bookings" class="dropdown-item" (click)="userMenuOpen = false">
+              🎟 My Bookings
+            </a>
+            <a routerLink="/profile" class="dropdown-item" (click)="userMenuOpen = false">
+              ◉ My Profile
+            </a>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item" (click)="logout()">
+              ↩ Sign Out
+            </button>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Backdrop to close dropdown when clicking outside -->
+<div class="menu-backdrop" *ngIf="userMenuOpen" (click)="userMenuOpen = false"></div>

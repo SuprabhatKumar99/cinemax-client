@@ -1,0 +1,105 @@
+<div class="staff-page page-container">
+  <header class="staff-header">
+    <div>
+      <span class="gold-rule"></span>
+      <h1 class="display-title">Staff Workspace</h1>
+      <p>Show-day operations, seat checks and booking support.</p>
+    </div>
+    <div class="staff-profile" *ngIf="profile">
+      <strong>{{ profile.name }}</strong>
+      <span>{{ profile.email }}</span>
+    </div>
+  </header>
+
+  <div class="staff-tabs">
+    <button [class.active]="activeTab === 'shows'" (click)="activeTab = 'shows'; clearMessages()">Shows</button>
+    <button [class.active]="activeTab === 'seats'" (click)="activeTab = 'seats'; clearMessages()">Seat Check</button>
+    <button [class.active]="activeTab === 'bookings'" (click)="activeTab = 'bookings'; clearMessages()">Booking Desk</button>
+  </div>
+
+  <div class="message error" *ngIf="errorMsg">{{ errorMsg }}</div>
+  <div class="message success" *ngIf="successMsg">{{ successMsg }}</div>
+
+  <section *ngIf="activeTab === 'shows'" class="panel">
+    <div class="section-head">
+      <div>
+        <span class="label-caps">Show operations</span>
+        <h2>Find today's shows</h2>
+      </div>
+    </div>
+
+    <form class="staff-form" (ngSubmit)="searchShows()">
+      <select class="input-luxury" [(ngModel)]="movieId" name="movieId" required>
+        <option value="">Select movie</option>
+        <option *ngFor="let movie of movies" [value]="movie.id">{{ movie.title }}</option>
+      </select>
+      <input class="input-luxury" [(ngModel)]="city" name="city" placeholder="Theater city" required>
+      <button class="btn-gold" type="submit" [disabled]="loading">Find Shows</button>
+    </form>
+
+    <div class="show-list" *ngIf="shows.length">
+      <article class="show-row" *ngFor="let show of shows">
+        <div>
+          <strong>{{ show.movieTitle }}</strong>
+          <span>{{ show.theaterName }} · {{ show.screenName }} · {{ show.city }}</span>
+        </div>
+        <div>
+          <strong>{{ show.startTime | date:'medium' }}</strong>
+          <span>{{ show.language }} · {{ show.status }}</span>
+        </div>
+        <button class="btn-outline" type="button" (click)="checkSeats(show)">Check Seats</button>
+      </article>
+    </div>
+
+    <p class="empty-state" *ngIf="!loading && movieId && city && !shows.length">No shows found for this movie and city.</p>
+  </section>
+
+  <section *ngIf="activeTab === 'seats'" class="panel">
+    <div class="section-head">
+      <div>
+        <span class="label-caps">Seat operations</span>
+        <h2>Seat availability</h2>
+        <p class="muted" *ngIf="selectedShow">{{ selectedShow.movieTitle }} · {{ selectedShow.theaterName }} · {{ selectedShow.screenName }}</p>
+      </div>
+    </div>
+
+    <div class="seat-summary" *ngIf="seats">
+      <div><span>Available</span><strong>{{ availableSeats() }}</strong></div>
+      <div><span>Locked</span><strong>{{ lockedSeats() }}</strong></div>
+      <div><span>Booked</span><strong>{{ bookedSeats() }}</strong></div>
+    </div>
+
+    <div class="seat-grid" *ngIf="seats">
+      <div class="seat" *ngFor="let seat of seats.seats" [class.available]="seat.state === 'AVAILABLE'" [class.locked]="seat.state === 'LOCKED'" [class.booked]="seat.state === 'BOOKED'">
+        <small>{{ seat.rowLabel }}{{ seat.seatNumber }}</small>
+      </div>
+    </div>
+
+    <p class="empty-state" *ngIf="!seats">Choose a show from the Shows tab to inspect seats.</p>
+  </section>
+
+  <section *ngIf="activeTab === 'bookings'" class="panel">
+    <div class="section-head">
+      <div>
+        <span class="label-caps">Customer support</span>
+        <h2>Booking desk</h2>
+        <p class="muted">Search a booking by its customer-facing reference.</p>
+      </div>
+    </div>
+
+    <form class="staff-form" (ngSubmit)="lookupBooking()">
+      <input class="input-luxury" [(ngModel)]="bookingRef" name="bookingRef" placeholder="e.g. CX-ABC123" required>
+      <button class="btn-gold" type="submit" [disabled]="loading">Find Booking</button>
+    </form>
+
+    <article class="booking-result" *ngIf="booking">
+      <div><span>Reference</span><strong>{{ booking.bookingRef }}</strong></div>
+      <div><span>Status</span><strong>{{ booking.status }}</strong></div>
+      <div><span>Movie</span><strong>{{ booking.showSnapshot.movieTitle }}</strong></div>
+      <div><span>Theater</span><strong>{{ booking.showSnapshot.theaterName }}</strong></div>
+      <div><span>Screen</span><strong>{{ booking.showSnapshot.screenName }}</strong></div>
+      <div><span>Grand total</span><strong>₹{{ booking.grandTotal | number:'1.0-0' }}</strong></div>
+      <div class="booking-seats"><span>Seats</span><strong>{{ booking.seats.length }}</strong></div>
+    </article>
+  </section>
+</div>

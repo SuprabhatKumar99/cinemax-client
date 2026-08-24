@@ -1,0 +1,302 @@
+/* ============================================================
+   CinemaX — Global Styles
+   Aesthetic: Premium Luxury · Deep noir backgrounds · Gold accents
+   Fonts: Playfair Display (display) + DM Sans (body)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ─── Design Tokens ─────────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --bg-void:       #050507;
+  --bg-deep:       #0a0a0f;
+  --bg-surface:    #111118;
+  --bg-elevated:   #1a1a24;
+  --bg-card:       #14141c;
+  --bg-overlay:    rgba(5, 5, 7, 0.92);
+
+  /* Gold palette */
+  --gold-100:      #fff8e7;
+  --gold-200:      #fde8a8;
+  --gold-300:      #f9cc5c;
+  --gold-400:      #f0b429;
+  --gold-500:      #d4922a;
+  --gold-600:      #a86c14;
+  --gold-dim:      rgba(240, 180, 41, 0.12);
+  --gold-glow:     rgba(240, 180, 41, 0.25);
+
+  /* Text */
+  --text-primary:   #f5f0e8;
+  --text-secondary: #a09880;
+  --text-muted:     #5a5548;
+  --text-inverse:   #050507;
+
+  /* State colors */
+  --seat-available: #1a2e1a;
+  --seat-avail-border: #2d5a2d;
+  --seat-avail-hover:  #2a4a2a;
+  --seat-selected:  var(--gold-400);
+  --seat-booked:    #1e1620;
+  --seat-booked-border: #3a2a40;
+  --seat-locked:    #1e1e10;
+  --seat-vip:       #1a1428;
+  --seat-vip-border: #4a3a6a;
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+
+  /* Spacing */
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg:  12px;
+  --radius-xl:  20px;
+
+  /* Transitions */
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ─── Reset & Base ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-void);
+  color: var(--text-primary);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--gold-600); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold-500); }
+
+/* ─── Typography ─────────────────────────────────────────────── */
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.02em; }
+
+.display-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.label-caps {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ─── Gold accent line ───────────────────────────────────────── */
+.gold-rule {
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-400), transparent);
+  margin-bottom: 1rem;
+}
+
+/* ─── Buttons ────────────────────────────────────────────────── */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: var(--gold-400);
+  color: var(--text-inverse);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s var(--ease-smooth);
+}
+.btn-gold:hover {
+  background: var(--gold-300);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 32px var(--gold-glow);
+}
+.btn-gold:active { transform: translateY(0); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s var(--ease-smooth);
+}
+.btn-outline:hover {
+  border-color: var(--gold-400);
+  color: var(--gold-400);
+  background: var(--gold-dim);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s var(--ease-smooth);
+}
+.btn-ghost:hover { color: var(--text-primary); background: rgba(255,255,255,0.05); }
+
+/* ─── Inputs ─────────────────────────────────────────────────── */
+.input-luxury {
+  width: 100%;
+  padding: 14px 18px;
+  background: var(--bg-elevated);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-luxury::placeholder { color: var(--text-muted); }
+.input-luxury:focus {
+  border-color: var(--gold-400);
+  box-shadow: 0 0 0 3px var(--gold-dim);
+}
+
+/* ─── Cards ──────────────────────────────────────────────────── */
+.card-luxury {
+  background: var(--bg-card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
+}
+.card-luxury:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.6), 0 0 0 1px rgba(240,180,41,0.1);
+}
+
+/* ─── Badge / Tag ─────────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.badge-gold { background: var(--gold-dim); color: var(--gold-300); border: 1px solid rgba(240,180,41,0.2); }
+.badge-green { background: rgba(45,100,45,0.3); color: #6abf6a; border: 1px solid rgba(100,200,100,0.2); }
+.badge-gray  { background: rgba(255,255,255,0.05); color: var(--text-secondary); }
+
+/* ─── Star rating ─────────────────────────────────────────────── */
+.star-rating { color: var(--gold-400); font-size: 13px; }
+
+/* ─── Dividers ────────────────────────────────────────────────── */
+.divider { height: 1px; background: rgba(255,255,255,0.06); }
+.divider-gold { height: 1px; background: linear-gradient(90deg, transparent, var(--gold-500), transparent); }
+
+/* ─── Loading shimmer ─────────────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-elevated) 50%, var(--bg-card) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+
+/* ─── Fade-in animation ───────────────────────────────────────── */
+.fade-up {
+  animation: fadeUp 0.5s var(--ease-smooth) both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Page layout utilities ───────────────────────────────────── */
+.page-container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.section-spacing { padding: 80px 0; }
+
+/* ─── Responsive hardening ───────────────────────────────────── */
+img,
+video,
+svg,
+canvas {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  .page-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .section-spacing {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .section-spacing {
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+
+  .display-title {
+    font-size: clamp(2rem, 11vw, 3rem);
+  }
+
+  .btn-gold,
+  .btn-outline {
+    min-height: 44px;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}

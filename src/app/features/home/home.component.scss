@@ -1,0 +1,348 @@
+// src/app/features/home/home.component.scss
+
+// ─── Hero ────────────────────────────────────────────────────
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 100px;
+  overflow: hidden;
+  background: var(--bg-void);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 90% 70% at 50% -10%, rgba(240,180,41,0.12) 0%, transparent 55%),
+      radial-gradient(ellipse 60% 60% at 80% 50%, rgba(100,50,200,0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+}
+
+.hero-bg-texture {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 60px,
+      rgba(255,255,255,0.01) 60px,
+      rgba(255,255,255,0.01) 61px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 60px,
+      rgba(255,255,255,0.01) 60px,
+      rgba(255,255,255,0.01) 61px
+    );
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding-top: 60px;
+  padding-bottom: 80px;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  color: var(--gold-400);
+}
+
+.gold-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-400);
+  box-shadow: 0 0 12px var(--gold-400);
+  animation: pulse 2s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 6px var(--gold-400); }
+  50%       { box-shadow: 0 0 20px var(--gold-400), 0 0 40px rgba(240,180,41,0.3); }
+}
+
+.hero-title {
+  margin-bottom: 24px;
+  color: var(--text-primary);
+
+  em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 40px;
+  max-width: 480px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 60px;
+}
+
+.btn-arrow {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+.btn-gold:hover .btn-arrow { transform: translateX(4px); }
+
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.stat-divider {
+  width: 1px;
+  height: 36px;
+  background: rgba(255,255,255,0.1);
+}
+
+.film-strip-right {
+  position: absolute;
+  right: -2px;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 40px,
+    rgba(255,255,255,0.03) 40px,
+    rgba(255,255,255,0.03) 60px
+  );
+  border-left: 2px solid rgba(255,255,255,0.04);
+
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 2px;
+  }
+  &::before { top: 0; bottom: 0; }
+}
+
+// ─── Genre section ────────────────────────────────────────────
+.genre-section {
+  padding: 32px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.genre-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+.genre-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 100px;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    border-color: rgba(240,180,41,0.3);
+    color: var(--text-primary);
+    background: var(--gold-dim);
+  }
+
+  &.active {
+    background: var(--gold-dim);
+    border-color: var(--gold-400);
+    color: var(--gold-300);
+  }
+}
+
+// ─── Movies grid ─────────────────────────────────────────────
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.see-all {
+  color: var(--gold-400);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: opacity 0.2s;
+  &:hover { opacity: 0.7; }
+}
+
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.movie-card {
+  cursor: pointer;
+  animation: fadeUp 0.5s ease both;
+}
+
+.card-poster {
+  position: relative;
+  aspect-ratio: 2/3;
+  overflow: hidden;
+  background: var(--bg-elevated);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease-smooth);
+  }
+
+  .card-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5,5,7,0.75);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .card-book-btn {
+    width: 100%;
+    justify-content: center;
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  .card-certificate {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+  }
+
+  .card-rating {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(5,5,7,0.8);
+    border: 1px solid rgba(240,180,41,0.2);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+}
+
+.movie-card:hover .card-poster img { transform: scale(1.06); }
+.movie-card:hover .card-overlay    { opacity: 1; }
+
+.card-info {
+  padding: 14px 14px 16px;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.card-genres {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.movie-card-skeleton {
+  border-radius: var(--radius-lg);
+  aspect-ratio: 2/3;
+  background: var(--bg-card);
+}
+
+// ─── Coming soon banner ───────────────────────────────────────
+.coming-soon-banner {
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 60px 0;
+  background: linear-gradient(180deg, transparent, rgba(240,180,41,0.03));
+}
+
+.banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+
+  p { margin-bottom: 16px; }
+}

@@ -1,0 +1,20 @@
+<!-- src/app/shared/components/toast/toast.component.html -->
+<div class="toast-container" aria-live="polite" aria-atomic="false">
+  <div
+    *ngFor="let toast of toasts$ | async; trackBy: trackById"
+    class="toast"
+    [class]="'toast-' + toast.type"
+    (click)="dismiss(toast.id)"
+  >
+    <span class="toast-icon">
+      <ng-container [ngSwitch]="toast.type">
+        <span *ngSwitchCase="'success'">✓</span>
+        <span *ngSwitchCase="'error'">✕</span>
+        <span *ngSwitchCase="'warning'">⚠</span>
+        <span *ngSwitchDefault>ℹ</span>
+      </ng-container>
+    </span>
+    <span class="toast-message">{{ toast.message }}</span>
+    <button class="toast-close" (click)="dismiss(toast.id); $event.stopPropagation()">✕</button>
+  </div>
+</div>
