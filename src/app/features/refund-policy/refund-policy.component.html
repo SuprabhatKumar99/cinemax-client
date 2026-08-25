@@ -1,0 +1,151 @@
+<div class="refund-page page-container">
+  <header class="refund-header">
+    <button type="button" class="back-link" routerLink="/">← Back to CinemaX</button>
+    <span class="gold-rule"></span>
+    <span class="label-caps">Customer Policy</span>
+    <h1 class="display-title">Refund Policy</h1>
+    <p>
+      Clear information about cancellations, refunds and payment-related issues
+      for CinemaX bookings.
+    </p>
+  </header>
+
+  <section class="policy-highlight">
+    <div class="policy-icon">₹</div>
+    <div>
+      <strong>Important</strong>
+      <p>
+        Refund eligibility depends on the booking status, cancellation timing
+        and the cinema/show rules applicable to your booking.
+      </p>
+    </div>
+  </section>
+
+  <div class="policy-layout">
+    <aside class="policy-nav panel">
+      <span class="label-caps">On this page</span>
+      <a href="#cancellation">Cancellation</a>
+      <a href="#refund">Refund eligibility</a>
+      <a href="#processing">Refund processing</a>
+      <a href="#payment">Payment issues</a>
+      <a href="#non-refundable">Non-refundable cases</a>
+      <a href="#support">Need help?</a>
+    </aside>
+
+    <main class="policy-content">
+      <section id="cancellation" class="panel policy-card">
+        <span class="label-caps">01</span>
+        <h2>Cancellation policy</h2>
+        <p>
+          If your booking is still pending, you can cancel it from
+          <strong>My Bookings</strong> where the cancellation option is available.
+        </p>
+        <p>
+          Confirmed bookings may be eligible for a refund depending on the
+          cancellation rules associated with the show. Please review the
+          cancellation option displayed against your booking before confirming.
+        </p>
+      </section>
+
+      <section id="refund" class="panel policy-card">
+        <span class="label-caps">02</span>
+        <h2>When is a refund available?</h2>
+        <ul>
+          <li>A payment was completed but the booking could not be confirmed.</li>
+          <li>A confirmed booking is cancelled within the applicable cancellation window.</li>
+          <li>A show is cancelled by the cinema or venue.</li>
+          <li>A duplicate payment is successfully verified as a duplicate transaction.</li>
+        </ul>
+        <p>
+          Refund eligibility is determined from the booking and payment records.
+          A successful payment alone does not guarantee that a cancellation
+          refund is available.
+        </p>
+      </section>
+
+      <section id="processing" class="panel policy-card">
+        <span class="label-caps">03</span>
+        <h2>Refund processing</h2>
+        <p>
+          Once a refund is approved, CinemaX initiates the refund through the
+          payment provider used for the transaction. The time taken for the
+          amount to appear in your account can depend on your bank or payment
+          provider.
+        </p>
+        <div class="info-grid">
+          <div>
+            <span>Status</span>
+            <strong>Refund requested</strong>
+            <small>Request is being reviewed or processed.</small>
+          </div>
+          <div>
+            <span>Status</span>
+            <strong>Refund initiated</strong>
+            <small>The payment provider has received the refund request.</small>
+          </div>
+          <div>
+            <span>Status</span>
+            <strong>Refund completed</strong>
+            <small>The payment provider has completed the transaction.</small>
+          </div>
+        </div>
+      </section>
+
+      <section id="payment" class="panel policy-card">
+        <span class="label-caps">04</span>
+        <h2>Payment successful but booking failed</h2>
+        <p>
+          If money was deducted but your booking was not confirmed, do not make
+          repeated payments immediately. First check <strong>My Bookings</strong>
+          and your payment status.
+        </p>
+        <div class="steps">
+          <div><b>1</b><span>Check whether a booking was created.</span></div>
+          <div><b>2</b><span>Keep your payment/order reference available.</span></div>
+          <div><b>3</b><span>Contact support if the booking remains unsuccessful.</span></div>
+        </div>
+      </section>
+
+      <section id="non-refundable" class="panel policy-card">
+        <span class="label-caps">05</span>
+        <h2>Cases that may not be refundable</h2>
+        <ul>
+          <li>Bookings cancelled after the applicable cancellation deadline.</li>
+          <li>Bookings where the show has already started, where applicable.</li>
+          <li>Convenience or service charges that are explicitly marked non-refundable.</li>
+          <li>Requests that do not satisfy the cancellation conditions shown at checkout.</li>
+        </ul>
+        <p class="muted">
+          The exact rules displayed during checkout take precedence for the
+          specific booking.
+        </p>
+      </section>
+
+      <section id="support" class="panel policy-card support-card">
+        <span class="label-caps">06</span>
+        <h2>Need help with a refund?</h2>
+        <p>
+          Keep your booking reference and payment details ready so our support
+          team can locate the transaction quickly.
+        </p>
+        <div class="policy-actions">
+          <button type="button" class="btn-gold" (click)="goToBookings()">
+            My Bookings
+          </button>
+          <button type="button" class="btn-outline" (click)="goToHelp()">
+            Help Centre
+          </button>
+          <button type="button" class="btn-outline" (click)="goToContact()">
+            Contact Us
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <p class="policy-disclaimer">
+    This page provides general CinemaX refund guidance. The cancellation and
+    refund conditions shown for your specific booking at checkout are the
+    applicable terms for that transaction.
+  </p>
+</div>

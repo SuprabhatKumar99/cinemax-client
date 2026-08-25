@@ -1,0 +1,214 @@
+.refund-page {
+  padding-top: 112px;
+  padding-bottom: 80px;
+}
+
+.refund-header {
+  max-width: 760px;
+  margin-bottom: 28px;
+}
+
+.back-link {
+  display: inline-flex;
+  margin-bottom: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.refund-header h1 {
+  margin: 8px 0;
+}
+
+.refund-header p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.policy-highlight {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  padding: 18px;
+  border: 1px solid rgba(240, 180, 41, 0.22);
+  border-radius: var(--radius-lg);
+  background: var(--gold-dim);
+}
+
+.policy-icon {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(240, 180, 41, 0.28);
+  color: var(--gold-400);
+  font-weight: 700;
+}
+
+.policy-highlight p {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.policy-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.policy-nav {
+  position: sticky;
+  top: 92px;
+  display: grid;
+  gap: 8px;
+}
+
+.policy-nav a {
+  padding: 7px 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.policy-nav a:hover {
+  color: var(--gold-400);
+}
+
+.policy-content {
+  display: grid;
+  gap: 16px;
+}
+
+.policy-card h2 {
+  margin: 7px 0 12px;
+  font-size: 21px;
+}
+
+.policy-card p,
+.policy-card li {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.policy-card ul {
+  margin: 0 0 14px;
+  padding-left: 20px;
+}
+
+.policy-card li {
+  margin-bottom: 8px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.info-grid div {
+  display: grid;
+  gap: 5px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+}
+
+.info-grid span,
+.info-grid small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.steps {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.steps div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+}
+
+.steps b {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 28px;
+  border-radius: 50%;
+  background: var(--gold-dim);
+  color: var(--gold-400);
+}
+
+.policy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.policy-disclaimer {
+  margin-top: 20px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 800px) {
+  .policy-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .policy-nav {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+
+  .policy-nav span {
+    width: 100%;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .refund-page {
+    padding-top: 88px;
+  }
+
+  .policy-highlight {
+    padding: 15px;
+  }
+
+  .policy-actions {
+    flex-direction: column;
+  }
+
+  .policy-actions .btn-gold,
+  .policy-actions .btn-outline {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -30,6 +30,7 @@ import { StaffComponent }        from './features/staff/staff.component';
 import { ProfileComponent }      from './features/profile/profile.component';
 import { HelpCenterComponent } from './features/help-center/help-center.component';
 import { ContactUsComponent } from './features/contact-us/contact-us.component';
+import { RefundPolicyComponent } from './features/refund-policy/refund-policy.component';
 const routes: Routes = [
   { path: '',                       component: HomeComponent },
   { path: 'auth/login',             component: AuthComponent, data: { mode: 'login' } },
@@ -46,6 +47,7 @@ const routes: Routes = [
   { path: 'staff',                  component: StaffComponent,           canActivate: [StaffGuard] },
   { path: 'help',                   component: HelpCenterComponent },
   { path: 'contact',                component: ContactUsComponent },
+  { path: 'refund-policy',          component: RefundPolicyComponent },
   { path: '**',                     component: NotFoundComponent }
 ];
 
@@ -57,7 +59,7 @@ const routes: Routes = [
     MoviesListComponent, MovieDetailComponent,
     SeatSelectionComponent, PaymentComponent, ConfirmationComponent,
     MyBookingsComponent, NotFoundComponent, AdminComponent, StaffComponent, ProfileComponent,
-    HelpCenterComponent, ContactUsComponent,
+    HelpCenterComponent, ContactUsComponent, RefundPolicyComponent
   ],
   imports: [
     BrowserModule, BrowserAnimationsModule, HttpClientModule,
